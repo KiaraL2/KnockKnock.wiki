@@ -1,5 +1,5 @@
 ## Branch 이름
-- main 브랜치에서 feature-jisu/request_delete
+- `main` 브랜치에서 `feature-jisu/request_delete`
 
 ## Commit 컨벤션
 - 기능단위로 커밋
