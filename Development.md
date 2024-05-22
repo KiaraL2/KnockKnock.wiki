@@ -14,6 +14,19 @@
 ### <button>
 - input:button type:submit, reset
 - button type:button
+```html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>녹녹-플랜테리어 플랫폼</title>
+</head>
+<body>
+    
+</body>
+</html>
+```
 
 ## CSS
 - 인라인 스타일 금지
