@@ -1,6 +1,6 @@
 ## Branch 이름
 - 기능구현: `main` 브랜치에서 `feature-jisu/request_delete`
-- 버그수정: `main` 브랜치에서 `bugfix-jisu/request_add`
+- 버그수정: `main` 브랜치에서 `bugfix-jisu/request_add/button`
 
 ## Commit 컨벤션
 - 기능단위로 커밋
