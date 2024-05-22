@@ -1,4 +1,10 @@
+## Branch 이름
+- main 브랜치에서 feature-jisu/request_delete
+
 ## Commit 컨벤션
+- 기능단위로 커밋
+- PR도 커밋 기준으로 올리기
+
 ![image](https://github.com/KiaraL2/GitTest/assets/127313503/02b141aa-b3e1-4a2b-90e3-292f6e4925e5)
 ```bash
 feat: 로그인 기능 구현
