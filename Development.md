@@ -29,7 +29,6 @@
                     <img src="./녹녹 브랜드로고-001.png" alt="녹녹" >
                 </a>
             </div>
-            <span id="headerTitle">메뉴</span>
             <span class="client">
                 <a href="logoutCon.do">로그아웃</a>
                 <a href="mypage.jsp">마이페이지</a>
