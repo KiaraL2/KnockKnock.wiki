@@ -128,13 +128,16 @@ button{
 568A35
 ### input
 ### 박스
-F0F7F0
+![image](https://github.com/KiaraL2/KnockKnock/assets/169963553/279acb05-1e5c-4bc3-b4a5-35cf1ab0a5fa)
+#F0F7F0
 ### 버튼
-01A208
+![image](https://github.com/KiaraL2/KnockKnock/assets/169963553/d2239b73-b478-4a6f-8dcc-7dfa7f52638c)
+#01A208
 ### 회색 텍스트(진행중 or 인풋 내부)
-AFAEAE
+![image](https://github.com/KiaraL2/KnockKnock/assets/169963553/0b12a56d-6377-444d-aa3f-eace577cbe88)
+#AFAEAE
 ### 빨강(알림)
-FF1F00
+#FF1F00
 
 ## Margin
 
