@@ -11,6 +11,35 @@
 
 # Frontend
 ## HTML
+### <Header>
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Header</title>
+</head>
+<body>
+    <!-- 헤더 -->
+    <header>
+        <div>
+            <div>
+                <a href="main.jsp">
+                    <img src="./녹녹 브랜드로고-001.png" alt="녹녹" >
+                </a>
+            </div>
+            <span id="headerTitle">메뉴</span>
+            <span class="client">
+                <a href="logoutCon.do">로그아웃</a>
+                <a href="mypage.jsp">마이페이지</a>
+            </span>
+        </div>
+        <hr>
+    </header>
+</body>
+</html>
+```
 ### <button>
 - input:button type:submit, reset
 - button type:button
