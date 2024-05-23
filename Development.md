@@ -41,6 +41,7 @@ header.html
 </html>
 ```
 ### header.html 적용법
+각 페이지 바디태그 안에 아래 코드 쓰면 됩니다
 ```html
 <body>
 	<div id="header-container"></div>
