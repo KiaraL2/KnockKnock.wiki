@@ -56,9 +56,6 @@ header.html
         });
     </script>
 
-	<div class="content">
-		<!-- Page content goes here -->
-	</div>
 <body>
 ```
 ### <button>
