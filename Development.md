@@ -12,6 +12,7 @@
 # Frontend
 ## HTML
 ### <Header>
+header.html
 ```html
 <!DOCTYPE html>
 <html lang="en">
@@ -38,6 +39,26 @@
     </header>
 </body>
 </html>
+```
+### header.html 적용법
+```html
+<body>
+	<div id="header-container"></div>
+
+	<script>
+        document.addEventListener("DOMContentLoaded", function () {
+            fetch("header.html")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("header-container").innerHTML = data;
+                });
+        });
+    </script>
+
+	<div class="content">
+		<!-- Page content goes here -->
+	</div>
+<body>
 ```
 ### <button>
 - input:button type:submit, reset
