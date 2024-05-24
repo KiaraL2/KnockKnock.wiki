@@ -2,10 +2,69 @@
 ## 코드컨벤션
 ### DTO
 - 필드: snake_small_case
+### 로그인 DAO
+```java
+package com.smhrd.model;
 
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+
+public class UserDAO {
+    private String jdbcURL = "jdbc:mysql://localhost:3306/yourdatabase";
+    private String jdbcUsername = "yourusername";
+    private String jdbcPassword = "yourpassword";
+
+    private static final String LOGIN_QUERY = "SELECT * FROM users WHERE userId = ? AND password = ?";
+    private static final String USER_EXISTS_QUERY = "SELECT * FROM users WHERE userId = ?";
+
+    public boolean authenticate(String userId, String password) {
+        boolean status = false;
+
+        try {
+            Class.forName("com.mysql.jdbc.Driver");
+            Connection connection = DriverManager.getConnection(jdbcURL, jdbcUsername, jdbcPassword);
+            PreparedStatement preparedStatement = connection.prepareStatement(LOGIN_QUERY);
+            preparedStatement.setString(1, userId);
+            preparedStatement.setString(2, password);
+
+            ResultSet resultSet = preparedStatement.executeQuery();
+            status = resultSet.next();
+
+            connection.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return status;
+    }
+
+    public boolean exists(String userId) {
+        boolean status = false;
+
+        try {
+            Class.forName("com.mysql.jdbc.Driver");
+            Connection connection = DriverManager.getConnection(jdbcURL, jdbcUsername, jdbcPassword);
+            PreparedStatement preparedStatement = connection.prepareStatement(USER_EXISTS_QUERY);
+            preparedStatement.setString(1, userId);
+
+            ResultSet resultSet = preparedStatement.executeQuery();
+            status = resultSet.next();
+
+            connection.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return status;
+    }
+}
+
+```
 ### Controller
 - name: MemberContoller
-- 로그인
+- 로그인 컨트롤러
 ```java
 package com.smhrd.controller;
 
@@ -120,7 +179,7 @@ header.html
 </body>
 </html>
 ```
-### 로그인
+### 로그인 페이지(logintest.jsp)
 ```jsp
 <%@page pageEncoding="utf-8" %>
 <%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
