@@ -2,7 +2,38 @@
 ## 코드컨벤션
 ### DTO
 - 필드: snake_small_case
-### 로그인 DAO
+### 로그인 
+- 로그인 페이지(logintest.jsp)
+```jsp
+<%@page pageEncoding="utf-8" %>
+<%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
+<%@page isELIgnored="false" %>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>녹녹 - 로그인</title>
+</head>
+<body>
+    <h1>로그인</h1>
+    <form action="LoginController" method="post">
+        <label for="userId">아이디:</label>
+        <input type="text" id="userId" name="userId" ><br>
+        <label for="password">비밀번호:</label>
+        <input type="password" id="password" name="password" ><br>
+        <button type="submit">로그인</button>
+    </form>
+    <% String loginError = (String) request.getAttribute("loginError");
+       if (loginError != null) { %>
+       <p style="color: red;"><%= loginError %></p>
+    <% } %>
+</body>
+</html>
+
+```
+
+- DAO
 ```java
 package com.smhrd.model;
 
@@ -62,8 +93,6 @@ public class UserDAO {
 }
 
 ```
-### Controller
-- name: MemberContoller
 - 로그인 컨트롤러
 ```java
 package com.smhrd.controller;
@@ -107,6 +136,9 @@ public class LoginController extends HttpServlet {
 }
 
 ```
+
+### Controller
+- name: MemberContoller
 
 ### Mapper
 - MemberMapper : Customer, Seller 관련 QUERY
@@ -178,35 +210,6 @@ header.html
     
 </body>
 </html>
-```
-### 로그인 페이지(logintest.jsp)
-```jsp
-<%@page pageEncoding="utf-8" %>
-<%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
-<%@page isELIgnored="false" %>
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>녹녹 - 로그인</title>
-</head>
-<body>
-    <h1>로그인</h1>
-    <form action="LoginController" method="post">
-        <label for="userId">아이디:</label>
-        <input type="text" id="userId" name="userId" ><br>
-        <label for="password">비밀번호:</label>
-        <input type="password" id="password" name="password" ><br>
-        <button type="submit">로그인</button>
-    </form>
-    <% String loginError = (String) request.getAttribute("loginError");
-       if (loginError != null) { %>
-       <p style="color: red;"><%= loginError %></p>
-    <% } %>
-</body>
-</html>
-
 ```
 ## CSS
 - 인라인 스타일 금지
