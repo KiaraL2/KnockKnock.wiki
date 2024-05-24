@@ -5,32 +5,48 @@
 
 ### Controller
 - name: MemberContoller
+- 로그인
 ```java
-<%@page pageEncoding="utf-8" %>
-<%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
-<%@page isELIgnored="false" %>
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>녹녹 - 로그인</title>
-</head>
-<body>
-    <h1>로그인</h1>
-    <form action="LoginController" method="post">
-        <label for="userId">아이디:</label>
-        <input type="text" id="userId" name="userId" ><br>
-        <label for="password">비밀번호:</label>
-        <input type="password" id="password" name="password" ><br>
-        <button type="submit">로그인</button>
-    </form>
-    <% String loginError = (String) request.getAttribute("loginError");
-       if (loginError != null) { %>
-       <p style="color: red;"><%= loginError %></p>
-    <% } %>
-</body>
-</html>
+package com.smhrd.controller;
+
+import java.io.IOException;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+import com.smhrd.model.UserDAO;
+
+
+public class LoginController extends HttpServlet {
+
+    protected void service(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        String userId = request.getParameter("userId");
+        String password = request.getParameter("password");
+
+        if (userId == null || userId.isEmpty() || password == null || password.isEmpty()) {
+            request.setAttribute("loginError", "아이디와 비밀번호를 모두 입력하세요.");
+            request.getRequestDispatcher("logintest.jsp").forward(request, response);
+            return;
+        }
+
+        UserDAO userDAO = new UserDAO();
+
+        if (userDAO.authenticate(userId, password)) {
+            request.setAttribute("message", "로그인 성공!");
+            request.getRequestDispatcher("/WEB-INF/views/result.jsp").forward(request, response);
+        } else {
+            if (!userDAO.exists(userId)) {
+                request.setAttribute("loginError", "존재하지 않는 아이디입니다.");
+            } else {
+                request.setAttribute("loginError", "비밀번호가 잘못되었습니다.");
+            }
+            request.getRequestDispatcher("logintest.jsp").forward(request, response);
+        }
+    }
+}
+
 ```
 
 ### Mapper
